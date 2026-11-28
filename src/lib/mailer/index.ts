@@ -1,17 +1,22 @@
 import "server-only";
 
-import { getEnv } from "@/lib/env";
+import { getEnv, type Env } from "@/lib/env";
 import { createConsoleMailer } from "./console-mailer";
 import { createSmtpMailer } from "./smtp-mailer";
 import type { Mailer } from "./mailer";
 
 let cached: Mailer | undefined;
 
-// Composition root : SMTP Gmail réel en production, capture locale sinon (section 9).
+// Les tests automatiques n'envoient jamais rien.
+export function shouldSendForReal(nodeEnv: Env["NODE_ENV"]): boolean {
+  return nodeEnv !== "test";
+}
+
+// Composition root : SMTP Gmail réel en production et en développement, capture locale pendant les tests (section 9).
 export function getMailer(): Mailer {
   if (!cached) {
     const env = getEnv();
-    if (env.NODE_ENV === "production") {
+    if (shouldSendForReal(env.NODE_ENV)) {
       if (!env.SMTP_USER || !env.SMTP_PASSWORD) {
         throw new Error("Configuration invalide : SMTP_USER, SMTP_PASSWORD");
       }

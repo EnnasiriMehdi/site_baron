@@ -24,7 +24,7 @@ export function sendRecoveryCodeInBackground(
   code: string,
   purpose: EmailCodePurpose,
 ): void {
-  // Le mailer de développement n'affiche pas le contenu : sans ceci, le code serait introuvable en local.
+  // Hors production, le code est aussi affiché dans le terminal : pratique si l'e-mail n'arrive pas.
   if (getEnv().NODE_ENV !== "production") {
     console.log(`[auth:dev] Code de récupération (${purpose}) : ${code}`);
   }
