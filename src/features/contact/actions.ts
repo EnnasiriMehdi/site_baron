@@ -14,7 +14,8 @@ import { contactSchema } from "./schema";
 
 export type ContactFormState =
   | { ok: true }
-  | { ok: false; error?: string; fieldErrors?: Record<string, string[] | undefined> }
+  // tokenRejected : le formulaire doit demander un nouveau jeton pour que le visiteur puisse réessayer.
+  | { ok: false; error?: string; fieldErrors?: Record<string, string[] | undefined>; tokenRejected?: boolean }
   | null;
 
 // 5 envois par IP sur 15 minutes : assez pour un visiteur réel, pas pour un script.
@@ -66,7 +67,8 @@ export async function submitContactAction(_previous: ContactFormState, formData:
   if (!(await verifyFormToken(formData.get("formToken")))) {
     return {
       ok: false,
-      error: `Le formulaire a expiré ou n'est pas valide. Rechargez la page, ou appelez-nous au ${siteConfig.phone.display}.`,
+      error: `Le formulaire a expiré ou n'est pas valide. Réessayez, ou appelez-nous au ${siteConfig.phone.display}.`,
+      tokenRejected: true,
     };
   }
 

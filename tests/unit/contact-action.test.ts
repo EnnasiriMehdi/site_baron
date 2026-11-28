@@ -147,7 +147,10 @@ describe("submitContactAction", () => {
     const result = await submitContactAction(null, validForm());
 
     expect(result?.ok).toBe(false);
-    if (result && !result.ok) expect(result.error).toContain("expiré");
+    if (result && !result.ok) {
+      expect(result.error).toContain("expiré");
+      expect(result.tokenRejected).toBe(true);
+    }
     expect(mocks.submit).not.toHaveBeenCalled();
   });
 

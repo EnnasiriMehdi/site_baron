@@ -41,19 +41,24 @@ export function FinalCtaSection() {
       {/* Le formulaire reste accessible, mais en retrait visuel : plus sobre, après l'appel. */}
       <div className="bg-(--color-surface-muted) py-16">
         <div className="mx-auto max-w-xl px-4">
-          <h3 className="text-center text-xl font-semibold">Vous préférez écrire ?</h3>
-          <p className="mt-2 text-center text-(--color-text-muted)">
-            Décrivez votre besoin, on vous recontacte. Pour une urgence, l&apos;appel reste plus rapide.
-          </p>
-          <div className="mt-6">
-            <ContactForm />
+          <h3 className="text-center text-xl font-semibold">Nous écrire</h3>
+          <div className="mt-4 flex flex-col gap-4">
+            <ContactForm
+              intro={
+                <p className="text-center text-(--color-text-muted)">
+                  Décrivez votre besoin, on vous recontacte. Pour une urgence, l&apos;appel reste plus rapide.
+                </p>
+              }
+              notice={
+                <p className="text-sm break-words text-(--color-text-muted)">
+                  {contactPrivacyNotice}{" "}
+                  <Link href="/politique-de-confidentialite" className="underline">
+                    Voir la politique de confidentialité
+                  </Link>
+                </p>
+              }
+            />
           </div>
-          <p className="mt-4 text-sm break-words text-(--color-text-muted)">
-            {contactPrivacyNotice}{" "}
-            <Link href="/politique-de-confidentialite" className="underline">
-              Voir la politique de confidentialité
-            </Link>
-          </p>
         </div>
       </div>
     </section>
