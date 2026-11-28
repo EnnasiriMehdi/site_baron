@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useActionState } from "react";
 
 import { Field, Form, Input, SubmitButton } from "@/components/ui/form";
@@ -21,12 +20,7 @@ export function ForgotPasswordForm() {
 
   if (confirmState && "success" in confirmState) {
     return (
-      <div className="flex flex-col gap-4">
-        <p className="font-semibold text-(--color-primary)">Mot de passe modifié.</p>
-        <Link href="/admin/login" className="underline">
-          Retour à la connexion
-        </Link>
-      </div>
+      <p className="font-semibold text-(--color-primary)">Mot de passe modifié.</p>
     );
   }
 
@@ -72,6 +66,11 @@ export function ForgotPasswordForm() {
       error={requestState && "error" in requestState ? requestState.error : undefined}
       actions={<SubmitButton pendingLabel="Envoi…">Recevoir un code par e-mail</SubmitButton>}
     >
+      <p className="text-sm text-(--color-text-muted)">
+        Recevez un code par e-mail pour choisir un nouveau mot de passe. La double authentification
+        reste demandée à la connexion.
+      </p>
+
       <Field name="email" label="Adresse e-mail du compte">
         <Input type="email" autoComplete="username" inputMode="email" required spellCheck={false} />
       </Field>
