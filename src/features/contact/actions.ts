@@ -1,5 +1,6 @@
 "use server";
 
+import { refresh } from "next/cache";
 import { z } from "zod";
 
 import { siteConfig } from "@/config/site";
@@ -10,6 +11,8 @@ import { selectFilesWithinQuota, validateAttachments } from "@/lib/uploads";
 
 import { contactService } from "./contact-instance";
 import { createFormToken, verifyFormToken } from "./form-token";
+import { composeSubject } from "./options";
+import { drizzleContactOptionsRepository } from "./options-repository";
 import { contactSchema } from "./schema";
 
 export type ContactFormState =
@@ -76,7 +79,8 @@ export async function submitContactAction(_previous: ContactFormState, formData:
     name: formData.get("name"),
     phone: formData.get("phone"),
     email: formData.get("email"),
-    subject: formData.get("subject"),
+    requestTypeId: formData.get("requestTypeId"),
+    equipmentId: formData.get("equipmentId"),
     message: formData.get("message"),
   });
   if (!parsed.success) {
@@ -89,10 +93,18 @@ export async function submitContactAction(_previous: ContactFormState, formData:
     return { ok: false, error: attachmentCheck.error };
   }
 
-  const storable = await selectStorableFiles(attachmentCheck.files);
-
   try {
-    await contactService.submit(parsed.data, storable, attachmentCheck.files.length - storable.length);
+    const { requestTypeId, equipmentId, ...visitor } = parsed.data;
+    const options = await drizzleContactOptionsRepository.getOptions();
+    const subject = composeSubject(options, requestTypeId, equipmentId);
+    if (subject === null) {
+      // Liste modifiée par l'admin depuis l'affichage : on la rafraîchit, la saisie du visiteur reste en place.
+      refresh();
+      return { ok: false, fieldErrors: { requestTypeId: ["Ce choix n'est plus disponible. Choisissez à nouveau."] } };
+    }
+
+    const storable = await selectStorableFiles(attachmentCheck.files);
+    await contactService.submit({ ...visitor, subject }, storable, attachmentCheck.files.length - storable.length);
   } catch (error) {
     // Sans ceci, une panne (base verrouillée, disque plein) affiche la page d'erreur par défaut de Next
     // et le visiteur ne sait pas si sa demande est partie. Nom de l'erreur seulement : aucune donnée

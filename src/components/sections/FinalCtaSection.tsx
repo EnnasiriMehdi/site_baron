@@ -1,12 +1,12 @@
 import Link from "next/link";
 
-import { ContactForm } from "@/features/contact";
+import { ContactForm, type ContactOptions } from "@/features/contact";
 import { siteConfig } from "@/config/site";
 import { contactSection } from "@/content/home";
 import { contactPrivacyNotice } from "@/content/legal";
 import { IconPhone } from "@/components/ui/icons";
 
-export function FinalCtaSection() {
+export function FinalCtaSection({ contactOptions }: { contactOptions: ContactOptions }) {
   return (
     <section id="contact" aria-labelledby="contact-title" className="scroll-mt-28">
       {/* L'appel reste l'action mise en avant : bande pleine couleur, en premier, visuellement dominante. */}
@@ -41,10 +41,11 @@ export function FinalCtaSection() {
 
       {/* Le formulaire reste accessible, mais en retrait visuel : plus sobre, après l'appel. */}
       <div className="bg-(--color-surface-muted) py-12 sm:py-16">
-        <div className="mx-auto max-w-xl px-4">
+        <div className="mx-auto max-w-md px-4">
           <h3 className="text-center text-xl font-semibold">{contactSection.formTitle}</h3>
           <div className="mt-4 flex flex-col gap-4">
             <ContactForm
+              options={contactOptions}
               intro={
                 <p className="text-center text-(--color-text-muted)">{contactSection.formIntro}</p>
               }

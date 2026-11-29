@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useActionState, useEffect, useId, useMemo, useState, type ReactNode } from "react";
 
 import {
   Field,
@@ -15,19 +15,23 @@ import {
 import { ALLOWED_IMAGE_MIME_TYPES, MAX_FILES } from "@/lib/upload-limits";
 
 import { issueFormTokenAction, submitContactAction, type ContactFormState } from "../actions";
+import type { ContactOptions } from "../options";
 import { ContactSuccess } from "./ContactSuccess";
+import { SubjectFields } from "./SubjectFields";
 import { useAttachments } from "./use-attachments";
 
 const initialState: ContactFormState = null;
 const ACCEPT_ATTR = ALLOWED_IMAGE_MIME_TYPES.join(",");
 
 type ContactFormProps = {
+  // Listes « Vous souhaitez » et « Équipement concerné », réglées dans l'administration.
+  options: ContactOptions;
   // Textes qui accompagnent la saisie : sans objet une fois la demande envoyée, donc masqués au succès.
   intro?: ReactNode;
   notice?: ReactNode;
 };
 
-export function ContactForm({ intro, notice }: ContactFormProps) {
+export function ContactForm({ options, intro, notice }: ContactFormProps) {
   const [state, formAction] = useActionState(submitContactAction, initialState);
   const serverFieldErrors = state && !state.ok ? state.fieldErrors : undefined;
   // Confort immédiat seulement : les limites sont revérifiées côté serveur (lib/uploads.ts),
@@ -54,6 +58,8 @@ export function ContactForm({ intro, notice }: ContactFormProps) {
   }, [state]);
 
   const sent = state?.ok === true;
+  // Le formulaire figure deux fois sur l'accueil : chaque champ piège a son propre identifiant.
+  const honeypotId = useId();
 
   return (
     <>
@@ -64,13 +70,15 @@ export function ContactForm({ intro, notice }: ContactFormProps) {
         error={state && !state.ok ? state.error : undefined}
         fieldErrors={fieldErrors}
         success={sent ? <ContactSuccess /> : undefined}
-        className="rounded-(--radius-lg) border border-(--color-border) bg-(--color-surface) p-6 text-left"
+        // Version compacte : espacements resserrés, contrôles ramenés à 44 px (cible tactile minimale), et zone
+        // d'erreur globale sans hauteur tant qu'elle est vide (elle reste présente pour les lecteurs d'écran).
+        className="gap-3! rounded-(--radius-lg) border border-(--color-border) bg-(--color-surface) p-4 text-left [&_:is(input:not([type=file]),select,textarea)]:py-2 [&>[role=alert]]:min-h-0 [&>[role=alert]:empty]:-mt-3"
         actions={
           <SubmitButton
             variant="primaryOutline"
             pendingLabel="Envoi en cours…"
             disabled={compressing}
-            className="self-start"
+            className="self-start py-2!"
           >
             {compressing ? "Optimisation des photos…" : "Envoyer ma demande"}
           </SubmitButton>
@@ -79,15 +87,15 @@ export function ContactForm({ intro, notice }: ContactFormProps) {
         {/* Honeypot : invisible et ignoré par un visiteur, souvent rempli par un robot (CLAUDE.md, 8.2). */}
         <input type="hidden" name="formToken" value={formToken} />
         <div className="hidden" aria-hidden="true">
-          <label htmlFor="company">Laissez ce champ vide</label>
-          <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" />
+          <label htmlFor={honeypotId}>Laissez ce champ vide</label>
+          <input id={honeypotId} name="company" type="text" tabIndex={-1} autoComplete="off" />
         </div>
 
         <Field name="name" label="Nom et prénom">
           <Input type="text" autoComplete="name" required />
         </Field>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-2">
           <Field name="phone" label="Téléphone">
             <Input type="tel" inputMode="tel" autoComplete="tel" required />
           </Field>
@@ -96,24 +104,18 @@ export function ContactForm({ intro, notice }: ContactFormProps) {
           </Field>
         </div>
 
-        <Field name="subject" label="Objet">
-          <Input type="text" required placeholder="Ex. : panne de chaudière, devis climatisation…" />
-        </Field>
+        <SubjectFields options={options} />
 
         <Field name="message" label="Votre message">
-          <Textarea rows={5} required />
+          <Textarea rows={2} required />
         </Field>
 
-        <Field
-          name="attachments"
-          label="Pièces jointes (facultatif)"
-          hint={`Photos ou captures d'écran (JPG, PNG, WEBP), ${MAX_FILES} fichiers maximum (ex. : photo de la panne, capture d'un devis).`}
-        >
+        <Field name="attachments" label={`Photos (facultatif, ${MAX_FILES} maximum)`}>
           <FileInput
             multiple
             accept={ACCEPT_ATTR}
             onChange={attachments.add}
-            className="rounded-(--radius-md) border border-(--color-border) bg-(--color-surface) px-3 py-2.5 text-base text-(--color-text) file:mr-3 file:rounded-(--radius-md) file:border-0 file:bg-(--color-primary-soft) file:px-3 file:py-2 file:text-(--color-primary)"
+            className="rounded-(--radius-md) border border-(--color-border) bg-(--color-surface) min-h-11 px-3 py-1 text-base text-(--color-text) file:mr-3 file:rounded-(--radius-md) file:border-0 file:bg-(--color-primary-soft) file:px-3 file:py-1 file:text-(--color-primary)"
           />
           <FileChips files={attachments.files} onRemove={attachments.remove} />
           {/* Le message visible est dans le <Field> ; cette zone le fait annoncer par les lecteurs d'écran. */}

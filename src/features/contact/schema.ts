@@ -9,8 +9,14 @@ export const contactSchema = z.object({
     .max(20, "Numéro de téléphone invalide")
     .regex(/^[\d+().\s-]+$/, "Numéro de téléphone invalide"),
   email: z.string().trim().toLowerCase().min(1, "E-mail requis").max(254).email("E-mail invalide"),
-  subject: z.string().trim().min(1, "Objet requis").max(120, "Objet trop long"),
+  // Identifiants des listes (options.ts) ; l'existence est vérifiée en base par l'action.
+  requestTypeId: z.coerce.number("Choisissez votre demande").int().positive("Choisissez votre demande"),
+  // Facultatif : une valeur vide ou illisible n'empêche jamais l'envoi.
+  equipmentId: z.coerce.number().int().positive().optional().catch(undefined),
   message: z.string().trim().min(1, "Message requis").max(4000, "Message trop long (4000 caractères max)"),
 });
 
-export type ContactInput = z.infer<typeof contactSchema>;
+// Demande telle qu'enregistrée : `subject` est composé par le serveur à partir des listes.
+export type ContactInput = Pick<z.infer<typeof contactSchema>, "name" | "phone" | "email" | "message"> & {
+  subject: string;
+};

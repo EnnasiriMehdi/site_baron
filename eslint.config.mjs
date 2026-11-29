@@ -31,6 +31,8 @@ const serverOnlyPatterns = [
   "@/features/*/repository",
   "@/features/*/service",
   "@/features/*/contact-instance",
+  "@/features/*/options-repository",
+  "@/features/*/options-service",
   "@/features/*/notifications-instance",
 ];
 

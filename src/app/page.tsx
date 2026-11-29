@@ -5,10 +5,11 @@ import { faq } from "@/content/faq";
 import { brands, certifications } from "@/content/home";
 import { isPlaceholder } from "@/lib/content-guard";
 import { serializeJsonLd } from "@/lib/json-ld";
+import { ContactForm, drizzleContactOptionsRepository } from "@/features/contact";
 import { drizzleRealisationRepository } from "@/features/realisations";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
-import { HeroSection } from "@/components/sections/HeroSection";
+import { HeroPrivacyNotice, HeroSection } from "@/components/sections/HeroSection";
 import { HowItWorksSection } from "@/components/sections/HowItWorksSection";
 import { KeyFigures } from "@/components/sections/KeyFigures";
 import { LogoStripSection } from "@/components/sections/LogoStripSection";
@@ -89,9 +90,10 @@ function FaqJsonLd() {
 }
 
 export default async function HomePage() {
-  const [realisations, realisationsCount] = await Promise.all([
+  const [realisations, realisationsCount, contactOptions] = await Promise.all([
     drizzleRealisationRepository.listWithPhotos(MAX_HOMEPAGE_REALISATIONS),
     drizzleRealisationRepository.countAll(),
+    drizzleContactOptionsRepository.getOptions(),
   ]);
 
   return (
@@ -100,7 +102,7 @@ export default async function HomePage() {
       <FaqJsonLd />
       <SiteHeader />
       <main id="contenu" className="flex-1">
-        <HeroSection />
+        <HeroSection aside={<ContactForm options={contactOptions} notice={<HeroPrivacyNotice />} />} />
         <KeyFigures />
         <LogoStripSection id="certifications" {...certifications} />
         <ServicesSection />
@@ -111,7 +113,7 @@ export default async function HomePage() {
         <HowItWorksSection />
         <ZonesSection />
         <FaqSection />
-        <FinalCtaSection />
+        <FinalCtaSection contactOptions={contactOptions} />
       </main>
       <SiteFooter />
       <MobileCallBar />

@@ -22,6 +22,9 @@ export default async function ProtectedAdminLayout({ children }: { children: Rea
                 <Link href="/admin/leads" className="text-sm underline">
                   Demandes
                 </Link>
+                <Link href="/admin/form" className="text-sm underline">
+                  Formulaire
+                </Link>
                 <Link href="/admin/realisations" className="text-sm underline">
                   Réalisations
                 </Link>

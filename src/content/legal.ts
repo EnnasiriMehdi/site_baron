@@ -82,13 +82,13 @@ export const privacyPolicy: LegalDocument = {
     {
       title: "Données collectées par le formulaire de contact",
       paragraphs: [
-        "Tous les champs sont obligatoires, sauf les pièces jointes : sans eux, la demande ne peut pas être envoyée.",
+        "Tous les champs sont obligatoires, sauf l'équipement concerné et les pièces jointes : sans eux, la demande ne peut pas être envoyée.",
       ],
       items: [
         "Nom et prénom",
         "Numéro de téléphone",
         "Adresse e-mail",
-        "Objet et message",
+        "Type de demande, équipement concerné (facultatif) et message",
         "Photos jointes (facultatif). Elles peuvent contenir des informations techniques, dont le lieu de prise de vue.",
       ],
     },
@@ -143,5 +143,8 @@ export const privacyPolicy: LegalDocument = {
   ],
 };
 
+// Version courte, sous le formulaire de l'en-tête : le détail est dans la politique liée à côté.
+export const contactPrivacyShortNotice = `${name} utilise ces informations pour répondre à votre demande.`;
+
 // Affichée sous le formulaire de contact (information au moment de la collecte, article 13 du RGPD).
-export const contactPrivacyNotice = `Tous les champs sont obligatoires, sauf les pièces jointes. ${legalName} utilise ces informations pour répondre à votre demande et les conserve pendant ${legal.leadRetention}. Pour y accéder, les corriger ou les supprimer : ${email}.`;
+export const contactPrivacyNotice = `Tous les champs sont obligatoires, sauf l'équipement concerné et les pièces jointes. ${legalName} utilise ces informations pour répondre à votre demande et les conserve pendant ${legal.leadRetention}. Pour y accéder, les corriger ou les supprimer : ${email}.`;
