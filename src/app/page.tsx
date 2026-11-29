@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { siteConfig } from "@/config/site";
 import { faq } from "@/content/faq";
+import { brands, certifications } from "@/content/home";
 import { isPlaceholder } from "@/lib/content-guard";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { drizzleRealisationRepository } from "@/features/realisations";
@@ -9,20 +10,22 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { HowItWorksSection } from "@/components/sections/HowItWorksSection";
+import { KeyFigures } from "@/components/sections/KeyFigures";
+import { LogoStripSection } from "@/components/sections/LogoStripSection";
 import { MobileCallBar } from "@/components/sections/MobileCallBar";
 import { RealisationsSection } from "@/components/sections/RealisationsSection";
 import { ReviewsSection } from "@/components/sections/ReviewsSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { SiteHeader } from "@/components/sections/SiteHeader";
-import { SituationsSection } from "@/components/sections/SituationsSection";
 import { WhyUsSection } from "@/components/sections/WhyUsSection";
 import { ZonesSection } from "@/components/sections/ZonesSection";
 
 const MAX_HOMEPAGE_REALISATIONS = 6;
 
 export const metadata: Metadata = {
-  title: "Dépannage d'urgence",
+  // `absolute` : le gabarit « … | nom » du layout racine ne s'applique pas à la page du même niveau.
+  title: { absolute: `${siteConfig.name} : installation, entretien, dépannage` },
   description: siteConfig.description,
   alternates: { canonical: "/" },
 };
@@ -71,11 +74,14 @@ function FaqJsonLd() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faq.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: { "@type": "Answer", text: item.answer },
-    })),
+    // Une réponse encore fictive ([<…>]) ne part jamais vers les moteurs de recherche.
+    mainEntity: faq
+      .filter((item) => !isPlaceholder(item.answer))
+      .map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer },
+      })),
   };
 
   // Même raisonnement que LocalBusinessJsonLd (content/faq.ts).
@@ -95,12 +101,14 @@ export default async function HomePage() {
       <SiteHeader />
       <main id="contenu" className="flex-1">
         <HeroSection />
-        <SituationsSection />
+        <KeyFigures />
+        <LogoStripSection id="certifications" {...certifications} />
         <ServicesSection />
-        <HowItWorksSection />
         <RealisationsSection realisations={realisations} totalCount={realisationsCount} />
         <ReviewsSection />
         <WhyUsSection />
+        <LogoStripSection id="marques" {...brands} />
+        <HowItWorksSection />
         <ZonesSection />
         <FaqSection />
         <FinalCtaSection />

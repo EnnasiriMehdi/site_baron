@@ -6,12 +6,12 @@ import { IconHelpCircle } from "@/components/ui/icons";
 // clavier et aux lecteurs d'écran (CLAUDE.md, section 6.4 — zéro JS par défaut).
 export function FaqSection() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="scroll-mt-28 bg-(--color-surface-muted) py-14 sm:py-16">
+    <section id="faq" aria-labelledby="faq-title" className="scroll-mt-28 bg-(--color-surface-muted) py-12 sm:py-16">
       <div className="mx-auto max-w-3xl px-4">
         <IconBadge>
           <IconHelpCircle className="h-full w-full" />
         </IconBadge>
-        <h2 id="faq-title" className="mt-4 text-2xl font-extrabold sm:text-3xl">
+        <h2 id="faq-title" className="section-title mt-4 text-2xl font-extrabold sm:text-3xl">
           Questions fréquentes
         </h2>
         <div className="mt-6 flex flex-col gap-3">

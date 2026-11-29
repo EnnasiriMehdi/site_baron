@@ -1,17 +1,101 @@
+import { siteConfig } from "@/config/site";
+
 /*
  * Contenus éditoriaux de la page d'accueil. Données uniquement, pas de logique (CLAUDE.md, section 3.1).
- * Chaque affirmation vérifiable qui n'est pas encore confirmée par le client reste marquée TODO(contenu).
+ * Tout ce qui n'est pas confirmé par le client est un exemple FICTIF entre [<…>], à remplacer ou retirer
+ * avant la mise en ligne (liste : TODO-CONTENU.md).
  */
 
-// Bandeau de repères sous le hero : rappels courts, vrais, pas de chiffre inventé.
-export const heroHighlights = [
-  "Devis clair avant travaux",
-  "TODO(contenu) : délai de réponse",
-  "Cannes · Antibes · Nice",
-  "Un seul interlocuteur",
+export const areaList = new Intl.ListFormat("fr", { type: "conjunction" }).format(siteConfig.areas);
+
+export const hero = {
+  badge: "Particuliers & professionnels",
+  title: "Chauffage, climatisation et plomberie",
+  titleAccent: "Installation, entretien et dépannage.",
+  intro: `Nous intervenons à ${areaList} et dans les communes alentours. [<Une phrase qui présente l'entreprise>]`,
+  quoteLabel: "Demander un devis",
+  quoteNote: "[<Devis gratuit et sans engagement>]",
+} as const;
+
+// Chiffres clés à cheval sur l'en-tête.
+export const keyFigures = [
+  { value: "[<10>]", label: "ans d'expérience" },
+  { value: "[<350>]", label: "interventions par an" },
+  { value: "[<200>]", label: "clients accompagnés" },
 ] as const;
 
-// Reconnaissance du problème (CLAUDE.md, 7bis.3) : le visiteur doit se reconnaître dès le titre.
+// Chaque entrée est un cadre neutre : le logo réel le remplacera (jamais un logo non détenu).
+export const certifications = {
+  title: "Nos certifications",
+  items: [
+    "[<Logo RGE QualiPAC>]",
+    "[<Logo Qualibat>]",
+    "[<Logo Professionnel du gaz>]",
+    "[<Logo attestation fluides>]",
+  ],
+} as const;
+
+export const brands = {
+  title: "Marques installées et dépannées",
+  items: ["[<Marque 1>]", "[<Marque 2>]", "[<Marque 3>]", "[<Marque 4>]", "[<Marque 5>]", "[<Marque 6>]"],
+} as const;
+
+export const maintenanceSection = {
+  title: "Contrat d'entretien",
+  intro: "[<Un entretien planifié chaque année, pour prévenir les pannes et rester en règle>]",
+  ctaLabel: "Demander ce contrat",
+  plans: [
+    {
+      name: "[<Formule Essentielle>]",
+      featured: false,
+      features: ["[<Visite annuelle planifiée>]", "[<Attestation d'entretien remise>]", "[<Rappel à la bonne période>]"],
+    },
+    {
+      name: "[<Formule Sérénité>]",
+      featured: true,
+      features: [
+        "[<Tout le contenu de la formule Essentielle>]",
+        "[<Priorité en cas de panne>]",
+        "[<Déplacement inclus pour les dépannages>]",
+      ],
+    },
+  ],
+} as const;
+
+export const servicesSection = {
+  title: "Nos prestations",
+  intro: "Chauffage, climatisation, plomberie : nous installons, entretenons et dépannons vos équipements.",
+} as const;
+
+// L'ordre d'affichage des prestations est celui de cette liste.
+export const prestationKinds = [
+  { key: "installation", label: "Installation" },
+  { key: "maintenance", label: "Entretien" },
+  { key: "repair", label: "Dépannage" },
+] as const;
+
+type ServiceSlug = (typeof siteConfig.services)[number]["slug"];
+type ServiceOffer = Record<(typeof prestationKinds)[number]["key"], string>;
+
+export const serviceOffers: Record<ServiceSlug, ServiceOffer> = {
+  chauffage: {
+    installation: "Pose et remplacement de chaudière. [<Radiateurs et pompe à chaleur air/eau>]",
+    maintenance: "Entretien annuel de chaudière, obligatoire pour certains modèles. [<Contrat d'entretien>]",
+    repair: "Chaudière qui ne démarre plus ou chauffe mal, radiateurs froids, pression qui chute.",
+  },
+  climatisation: {
+    installation: "Pose et remplacement de climatisation réversible. [<Systèmes mono-split et multi-split>]",
+    maintenance: "Entretien avant la saison chaude. [<Nettoyage des filtres et contrôle d'étanchéité>]",
+    repair: "Climatisation qui ne refroidit plus ou qui fuit.",
+  },
+  plomberie: {
+    installation: "Rénovation de salle de bain, pose de chauffe-eau. [<Adoucisseur d'eau>]",
+    maintenance: "[<Détartrage et contrôle de chauffe-eau>]",
+    repair: "Fuite d'eau, recherche de fuite, canalisation bouchée, chauffe-eau en panne.",
+  },
+};
+
+// Plus affiché depuis la refonte : à retirer avec components/sections/SituationsSection.tsx.
 export const situations = [
   {
     title: "C'est urgent",
@@ -30,7 +114,7 @@ export const situations = [
   {
     title: "Il faut remplacer",
     description:
-      "Chaudière, chauffe-eau ou climatisation vieillissante : on vous propose une solution adaptée, prix annoncé avant travaux.",
+      "Chaudière, chauffe-eau ou climatisation vieillissante : on vous propose une solution adaptée.",
     anchor: "#services",
     ctaLabel: "Voir les interventions",
   },
@@ -42,19 +126,22 @@ export const situations = [
   },
 ] as const;
 
-// Réduction de l'incertitude (CLAUDE.md, 7bis.3) : dire ce qui se passe après l'appel.
+// Réduction de l'incertitude (CLAUDE.md, 7bis.3) : dire ce qui se passe après le premier contact.
+export const stepsTitle = "Comment nous travaillons";
+
 export const steps = [
   {
-    title: "Vous appelez",
-    description: "Vous décrivez la panne. On prend les informations essentielles pour envoyer la bonne personne.",
+    title: "Vous nous contactez",
+    description:
+      "Par téléphone ou avec le formulaire, vous décrivez votre projet, votre besoin d'entretien ou la panne.",
   },
   {
-    title: "On vous rappelle avec un prix",
-    description: "Avant toute intervention, le délai estimé et le tarif vous sont annoncés clairement.",
+    title: "Nous évaluons le besoin",
+    description: "[<Échange par téléphone, puis visite sur place si nécessaire>]",
   },
   {
-    title: "On intervient",
-    description: "Un technicien se déplace et répare. La facture correspond exactement à ce qui a été annoncé.",
+    title: "Nous intervenons",
+    description: "[<Intervention à la date convenue, avec contrôle du fonctionnement avant de partir>]",
   },
 ] as const;
 
@@ -88,22 +175,50 @@ export const googleReviews = {
   ],
 } as const;
 
-// Arguments de confiance (CLAUDE.md, 7bis.2) : chaque chiffre non confirmé reste un TODO(contenu) explicite.
-export const trustPoints = [
+export const company = {
+  title: "L'entreprise",
+  intro: `${siteConfig.name} installe, entretient et dépanne les équipements de chauffage, de climatisation et de plomberie des particuliers et des professionnels. [<Histoire de l'entreprise, en deux phrases>]`,
+  photoLabel: "[<Photo de l'artisan avec son véhicule>]",
+} as const;
+
+// Faits vérifiables (CLAUDE.md, 7bis.2), dans l'ordre des icônes de WhyUsSection.
+export const companyFacts = [
   {
-    title: "Un prix avant l'intervention",
-    description: "Jamais de surprise sur la facture : le tarif est annoncé avant que le technicien ne commence.",
+    title: "Votre interlocuteur",
+    description: `${siteConfig.contactName}. [<Fonction et parcours>]`,
   },
   {
-    title: "TODO(contenu) : années d'expérience locale",
-    description: "À compléter avec l'ancienneté réelle de l'entreprise, si elle sert l'argument.",
+    title: "[<10 ans d'expérience>]",
+    description: "[<Dans le chauffage et la climatisation depuis 2015>]",
   },
   {
-    title: "TODO(contenu) : délai de rappel garanti",
-    description: "À compléter avec un délai réellement tenu (ex. « réponse sous 1 h ») une fois mesuré.",
+    title: "[<Qualifications>]",
+    description: "[<RGE QualiPAC et attestation de capacité pour les fluides frigorigènes>]",
   },
   {
-    title: "TODO(contenu) : assurance et certifications",
-    description: "SIRET, assurance décennale, certifications (RGE, Qualibat...) à afficher si le client les détient.",
+    title: "[<Assurances>]",
+    description: "[<Responsabilité civile professionnelle et garantie décennale>]",
   },
 ] as const;
+
+export const zonesSection = {
+  title: "Nos zones d'intervention",
+  intro: `Nous intervenons à ${areaList} et dans les communes alentours. En cas de doute sur votre adresse, appelez-nous : c'est plus rapide qu'un formulaire.`,
+  townsTitle: "Communes desservies",
+  towns: [
+    "[<Montauroux>]",
+    "[<Fayence>]",
+    "[<Callian>]",
+    "[<Tourrettes>]",
+    "[<Grasse>]",
+    "[<Mandelieu-la-Napoule>]",
+    "[<Le Cannet>]",
+    "[<Mougins>]",
+  ],
+} as const;
+
+export const contactSection = {
+  title: "Un projet, un entretien ou une panne ?",
+  formTitle: "Nous écrire",
+  formIntro: "Décrivez votre besoin, on vous recontacte. Pour une urgence, l'appel reste plus rapide.",
+} as const;

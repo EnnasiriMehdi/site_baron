@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { ContactForm } from "@/features/contact";
 import { siteConfig } from "@/config/site";
+import { contactSection } from "@/content/home";
 import { contactPrivacyNotice } from "@/content/legal";
 import { IconPhone } from "@/components/ui/icons";
 
@@ -9,10 +10,10 @@ export function FinalCtaSection() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="scroll-mt-28">
       {/* L'appel reste l'action mise en avant : bande pleine couleur, en premier, visuellement dominante. */}
-      <div className="bg-(--color-primary) py-16">
+      <div className="bg-(--color-primary) py-12 sm:py-16">
         <div className="mx-auto max-w-3xl px-4 text-center">
           <h2 id="contact-title" className="text-2xl font-extrabold text-(--color-primary-contrast) sm:text-3xl">
-            Une panne ne prévient jamais à l&apos;avance
+            {contactSection.title}
           </h2>
           <a
             href={siteConfig.phone.href}
@@ -39,15 +40,13 @@ export function FinalCtaSection() {
       </div>
 
       {/* Le formulaire reste accessible, mais en retrait visuel : plus sobre, après l'appel. */}
-      <div className="bg-(--color-surface-muted) py-16">
+      <div className="bg-(--color-surface-muted) py-12 sm:py-16">
         <div className="mx-auto max-w-xl px-4">
-          <h3 className="text-center text-xl font-semibold">Nous écrire</h3>
+          <h3 className="text-center text-xl font-semibold">{contactSection.formTitle}</h3>
           <div className="mt-4 flex flex-col gap-4">
             <ContactForm
               intro={
-                <p className="text-center text-(--color-text-muted)">
-                  Décrivez votre besoin, on vous recontacte. Pour une urgence, l&apos;appel reste plus rapide.
-                </p>
+                <p className="text-center text-(--color-text-muted)">{contactSection.formIntro}</p>
               }
               notice={
                 <p className="text-sm break-words text-(--color-text-muted)">

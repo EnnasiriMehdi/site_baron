@@ -11,7 +11,7 @@ export const siteConfig = {
   siret: "[<numéro SIRET>]",
   tagline: "Chauffage, climatisation et plomberie — pour particuliers et professionnels.",
   description:
-    "Dépannage chauffage, climatisation et plomberie, pour particuliers et professionnels : un technicien vous rappelle vite, avec un prix annoncé avant toute intervention.",
+    "Installation, entretien et dépannage en chauffage, climatisation et plomberie à Cannes, Antibes et Nice, pour particuliers et professionnels.",
   url: "https://TODO(contenu)-domaine.fr",
   locale: "fr_FR",
   phone: {
@@ -62,36 +62,10 @@ export const siteConfig = {
   googleReviewsUrl:
     "https://www.google.com/maps/place/Nova+chauffage+et+climatisation/@30.6959409,-49.8171262,13765254m/data=!3m2!1e3!4b1!4m6!3m5!1s0x6f398ce3a1c4d267:0xa12cf8cea1bf18c3!8m2!3d30.6959409!4d-49.8171262!16s%2Fg%2F11lyz0y0pc",
   areas: ["Cannes", "Antibes", "Nice"],
+  // Les textes de chaque métier sont dans content/home.ts (serviceOffers).
   services: [
-    {
-      slug: "chauffage",
-      title: "Chauffage",
-      summary: "Chaudière en panne, radiateur froid, entretien annuel.",
-      points: [
-        "Chaudière qui ne démarre plus ou qui chauffe mal",
-        "Radiateurs froids, pression qui chute, bruits anormaux",
-        "Entretien annuel (obligatoire pour certaines chaudières)",
-      ],
-    },
-    {
-      slug: "climatisation",
-      title: "Climatisation",
-      summary: "Installation, panne, entretien, pompe à chaleur.",
-      points: [
-        "Climatisation qui ne refroidit plus ou qui fuit",
-        "Installation ou remplacement d'une climatisation réversible",
-        "Entretien avant la saison chaude",
-      ],
-    },
-    {
-      slug: "plomberie",
-      title: "Plomberie",
-      summary: "Fuite, canalisation bouchée, chauffe-eau en panne.",
-      points: [
-        "Fuite d'eau, dégât des eaux, canalisation bouchée",
-        "Chauffe-eau en panne ou qui fuit",
-        "Recherche de fuite avant qu'elle n'aggrave les dégâts",
-      ],
-    },
+    { slug: "chauffage", title: "Chauffage" },
+    { slug: "climatisation", title: "Climatisation" },
+    { slug: "plomberie", title: "Plomberie" },
   ],
 } as const;
