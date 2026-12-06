@@ -5,21 +5,11 @@
  */
 import readline from "node:readline/promises";
 
-import { z } from "zod";
-
 import { hashPassword } from "@/features/admin-auth/password";
 import { getDb } from "@/lib/db";
 import { users } from "@/lib/db/schema";
 
-const MIN_PASSWORD_LENGTH = 12;
-
-const inputSchema = z.object({
-  email: z.string().trim().toLowerCase().email("Adresse e-mail invalide").max(254),
-  password: z
-    .string()
-    .min(MIN_PASSWORD_LENGTH, `Le mot de passe doit contenir au moins ${MIN_PASSWORD_LENGTH} caractères`)
-    .max(512),
-});
+import { adminInputSchema as inputSchema } from "./admin-input";
 
 async function askVisible(question: string): Promise<string> {
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
