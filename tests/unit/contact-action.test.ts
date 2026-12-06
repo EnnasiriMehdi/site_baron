@@ -6,8 +6,18 @@ const mocks = vi.hoisted(() => ({
   submit: vi.fn(),
   verifyToken: vi.fn(),
   withinQuota: vi.fn(),
+  refresh: vi.fn(),
 }));
 
+vi.mock("next/cache", () => ({ refresh: mocks.refresh }));
+vi.mock("@/features/contact/options-repository", () => ({
+  drizzleContactOptionsRepository: {
+    getOptions: async () => ({
+      requestTypes: [{ id: 3, label: "Être dépanné", equipmentIds: [1] }],
+      equipments: [{ id: 1, label: "Chaudière gaz" }],
+    }),
+  },
+}));
 vi.mock("@/lib/client-ip", () => ({ clientIp: async () => mocks.ip }));
 vi.mock("@/features/contact/contact-instance", () => ({ contactService: { submit: mocks.submit } }));
 vi.mock("@/features/contact/form-token", () => ({
@@ -31,7 +41,8 @@ function validForm(overrides: Record<string, string | File> = {}): FormData {
     name: "  Marie Dupont ",
     phone: "06 12 34 56 78",
     email: "Marie@Exemple.fr",
-    subject: "Panne de chaudière",
+    requestTypeId: "3",
+    equipmentId: "1",
     message: "La chaudière ne démarre plus.",
     ...overrides,
   };
@@ -49,6 +60,7 @@ beforeEach(() => {
   mocks.verifyToken.mockResolvedValue(true);
   mocks.withinQuota.mockReset();
   mocks.withinQuota.mockImplementation(async (files: File[]) => files);
+  mocks.refresh.mockReset();
 });
 
 const JPEG_BYTES = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46]);
@@ -70,6 +82,21 @@ describe("submitContactAction", () => {
       [],
       0,
     );
+  });
+
+  it("compose l'objet à partir des listes, jamais d'un texte envoyé par le navigateur", async () => {
+    await submitContactAction(null, validForm({ subject: "Texte forgé" }));
+
+    expect(mocks.submit.mock.calls[0]?.[0]).toMatchObject({ subject: "Être dépanné - Chaudière gaz" });
+  });
+
+  it("redemande un choix disparu et rafraîchit les listes", async () => {
+    const result = await submitContactAction(null, validForm({ requestTypeId: "99" }));
+
+    expect(result?.ok).toBe(false);
+    if (result && !result.ok) expect(result.fieldErrors?.requestTypeId).toBeDefined();
+    expect(mocks.refresh).toHaveBeenCalledTimes(1);
+    expect(mocks.submit).not.toHaveBeenCalled();
   });
 
   it("transmet les pièces jointes valides (vraie image)", async () => {
@@ -147,7 +174,10 @@ describe("submitContactAction", () => {
     const result = await submitContactAction(null, validForm());
 
     expect(result?.ok).toBe(false);
-    if (result && !result.ok) expect(result.error).toContain("expiré");
+    if (result && !result.ok) {
+      expect(result.error).toContain("expiré");
+      expect(result.tokenRejected).toBe(true);
+    }
     expect(mocks.submit).not.toHaveBeenCalled();
   });
 

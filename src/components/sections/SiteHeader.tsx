@@ -7,10 +7,9 @@ import { IconPhone } from "@/components/ui/icons";
 // "/#ancre" plutôt que "#ancre" : reste utilisable depuis une autre page (ex. /blog), tout en
 // gardant le défilement doux sans rechargement une fois déjà sur l'accueil (même document).
 const navLinks = [
-  { href: "/#besoins", label: "Votre besoin" },
-  { href: "/#services", label: "Nos interventions" },
+  { href: "/#services", label: "Prestations" },
   { href: "/#avis", label: "Avis" },
-  { href: "/#pourquoi", label: "Pourquoi nous" },
+  { href: "/#entreprise", label: "L'entreprise" },
   { href: "/#zones", label: "Zones d'intervention" },
   { href: "/blog", label: "Blog" },
   { href: "/#contact", label: "Contact" },

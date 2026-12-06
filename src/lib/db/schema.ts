@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { integer, primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 export const users = sqliteTable("users", {
   id: integer("id").primaryKey({ autoIncrement: true }),
@@ -93,6 +93,34 @@ export const leadAttachments = sqliteTable("lead_attachments", {
 });
 
 export type LeadAttachment = typeof leadAttachments.$inferSelect;
+
+// Listes du formulaire de contact, modifiables par l'admin (features/contact). Une demande enregistrée garde le
+// texte choisi (`leads.subject`) : renommer ou supprimer une valeur ne modifie pas les anciennes demandes.
+export const requestTypes = sqliteTable("contact_request_types", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  label: text("label").notNull().unique(),
+  position: integer("position").notNull().default(0),
+});
+
+export const equipments = sqliteTable("contact_equipments", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  label: text("label").notNull().unique(),
+  position: integer("position").notNull().default(0),
+});
+
+// Équipements proposés pour un type de demande. Aucune ligne : la seconde liste n'apparaît pas.
+export const requestTypeEquipments = sqliteTable(
+  "contact_request_type_equipments",
+  {
+    requestTypeId: integer("request_type_id")
+      .notNull()
+      .references(() => requestTypes.id, { onDelete: "cascade" }),
+    equipmentId: integer("equipment_id")
+      .notNull()
+      .references(() => equipments.id, { onDelete: "cascade" }),
+  },
+  (table) => [primaryKey({ columns: [table.requestTypeId, table.equipmentId] })],
+);
 
 export const realisations = sqliteTable("realisations", {
   id: integer("id").primaryKey({ autoIncrement: true }),

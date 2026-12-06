@@ -37,6 +37,9 @@ const pairs: Array<[string, string]> = [
   ["color-danger", "color-surface"],
   ["color-success", "color-surface"],
   ["color-warning", "color-surface"],
+  ["color-surface-inverse-contrast", "color-surface-inverse"],
+  ["color-surface-inverse-muted", "color-surface-inverse"],
+  ["color-text", "color-primary-soft"],
 ];
 
 // Icônes sur pastille teintée : éléments graphiques, pas du texte. Le minimum WCAG non-texte est 3:1.

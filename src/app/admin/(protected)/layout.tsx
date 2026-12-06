@@ -13,11 +13,17 @@ export default async function ProtectedAdminLayout({ children }: { children: Rea
       <header className="border-b border-(--color-border) bg-(--color-surface)">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
           <nav className="flex items-center gap-4">
-            <p className="font-semibold">Administration</p>
+            {!admin.totpEnabled && <p className="font-semibold">Administration</p>}
             {admin.totpEnabled && (
               <>
+                <Link href="/admin" className="font-semibold underline">
+                  Tableau de bord
+                </Link>
                 <Link href="/admin/leads" className="text-sm underline">
                   Demandes
+                </Link>
+                <Link href="/admin/form" className="text-sm underline">
+                  Formulaire
                 </Link>
                 <Link href="/admin/realisations" className="text-sm underline">
                   Réalisations

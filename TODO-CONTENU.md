@@ -32,18 +32,44 @@ site ne publie pas certaines informations aux moteurs de recherche (sécurité a
 - **Nom de domaine définitif** (ex. `nova-chauffage.fr`)
   Réponse :
 
-## 3. Promesses commerciales (bandeau sous le hero et bloc "Pourquoi nous faire confiance")
+## 3. Page d'accueil (exemples FICTIFS affichés entre `[<…>]`)
 
-Chaque ligne ci-dessous n'est affichée que si elle est vraie et mesurable — pas de délai ou de
-chiffre arrondi "pour faire bien".
+Refonte « installation, entretien, dépannage ». **Chaque texte entre `[<…>]` est inventé pour la maquette** : il faut le
+remplacer par la vérité ou le retirer avant la mise en ligne. Textes : `src/content/home.ts` et `src/content/faq.ts`.
+Aucune promesse sur les prix n'est faite (« prix annoncé avant travaux » : faux, retiré).
 
-- **Délai de réponse annoncé** (ex. "Réponse sous 1h", "Rappel dans la journée")
+- **Présentation de l'entreprise** en une phrase (sous le titre), puis **histoire et marques installées** en deux phrases
   Réponse :
-- **Années d'expérience de l'entreprise** (si cet argument sert à vendre)
+- **Années d'expérience** et année de début
   Réponse :
-- **Délai de rappel garanti** (un engagement réellement tenu, ex. "Rappel sous 1h")
+- **Qualifications** (RGE, QualiPAC, attestation fluides frigorigènes, autre)
   Réponse :
-- **Assurances et certifications détenues** (assurance décennale, RGE, Qualibat, autre…)
+- **Assurances** (responsabilité civile professionnelle, décennale)
+  Réponse :
+- **Devis** : gratuit ? établi après visite ?
+  Réponse :
+- **Fonction et parcours de Baron Behnam**
+  Réponse :
+- **Chauffage** : radiateurs, pompe à chaleur, contrat d'entretien proposés ?
+  Réponse :
+- **Climatisation** : types de systèmes posés, contenu et périodicité de l'entretien
+  Réponse :
+- **Plomberie** : adoucisseur d'eau, entretien de chauffe-eau proposés ?
+  Réponse :
+- **Déroulement réel** : comment le besoin est évalué, comment se passe l'intervention
+  Réponse :
+- **Zones réelles** : l'entreprise est à Montauroux, le site annonce Cannes, Antibes et Nice
+  Réponse :
+- **Photos** : la photo de l'en-tête est-elle une vraie photo de l'entreprise ? Fournir aussi une **photo de l'artisan
+  avec son véhicule**
+  Réponse :
+- **Chiffres clés** : années d'expérience, interventions par an, clients (réels, sinon la carte est retirée)
+  Réponse :
+- **Certifications** détenues, avec leurs logos officiels (seulement si le droit de les afficher est acquis)
+  Réponse :
+- **Marques** installées et dépannées
+  Réponse :
+- **Communes desservies**
   Réponse :
 
 ## 4. Pages légales (mentions légales et politique de confidentialité)

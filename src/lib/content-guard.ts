@@ -3,3 +3,8 @@
 export function isPlaceholder(value: string): boolean {
   return value.includes("TODO(contenu)") || value.includes("[<");
 }
+
+/** « [<Fayence>] » → « Fayence » : le texte d'un exemple fictif, sans son repère. */
+export function placeholderText(value: string): string {
+  return value.replace(/^\[<|>\]$/g, "");
+}

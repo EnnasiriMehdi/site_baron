@@ -6,7 +6,8 @@ const valid = {
   name: "Marie Dupont",
   phone: "06 12 34 56 78",
   email: "marie@exemple.fr",
-  subject: "Panne de chaudière",
+  requestTypeId: "3",
+  equipmentId: "1",
   message: "La chaudière ne démarre plus depuis ce matin.",
 };
 
@@ -21,8 +22,16 @@ describe("contactSchema", () => {
     expect(parsed.email).toBe("marie@exemple.fr");
   });
 
-  it.each(["name", "phone", "email", "subject", "message"] as const)("refuse un champ « %s » vide", (field) => {
+  it.each(["name", "phone", "email", "requestTypeId", "message"] as const)("refuse un champ « %s » vide", (field) => {
     expect(contactSchema.safeParse({ ...valid, [field]: "   " }).success).toBe(false);
+  });
+
+  it.each([null, "abc", "-1", "1.5"])("refuse la demande « %s »", (requestTypeId) => {
+    expect(contactSchema.safeParse({ ...valid, requestTypeId }).success).toBe(false);
+  });
+
+  it.each([null, "", "abc"])("accepte une demande sans équipement lisible (« %s »)", (equipmentId) => {
+    expect(contactSchema.parse({ ...valid, equipmentId }).equipmentId).toBeUndefined();
   });
 
   it("refuse un e-mail invalide", () => {
@@ -41,7 +50,6 @@ describe("contactSchema", () => {
 
   it("applique les longueurs maximales", () => {
     expect(contactSchema.safeParse({ ...valid, name: "x".repeat(161) }).success).toBe(false);
-    expect(contactSchema.safeParse({ ...valid, subject: "x".repeat(121) }).success).toBe(false);
     expect(contactSchema.safeParse({ ...valid, message: "x".repeat(4001) }).success).toBe(false);
     expect(contactSchema.safeParse({ ...valid, message: "x".repeat(4000) }).success).toBe(true);
   });

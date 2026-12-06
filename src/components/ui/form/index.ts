@@ -1,4 +1,5 @@
 export { Field } from "./Field";
+export { FileChips } from "./FileChips";
 export { FileInput } from "./FileInput";
 export { Form } from "./Form";
 export { Input } from "./Input";

@@ -9,10 +9,11 @@ export const siteConfig = {
   // ([<…>] ou TODO(contenu)) sont listées et expliquées dans TODO-CONTENU.md, à la racine du projet.
   legalName: "[<raison sociale, ou nom et prénom suivis de « EI »>]",
   siret: "[<numéro SIRET>]",
-  tagline: "Chauffage, climatisation et plomberie — pour particuliers et professionnels.",
+  tagline:
+    "Chauffage, climatisation et plomberie — pour particuliers et professionnels.",
   description:
-    "Dépannage chauffage, climatisation et plomberie, pour particuliers et professionnels : un technicien vous rappelle vite, avec un prix annoncé avant toute intervention.",
-  url: "https://TODO(contenu)-domaine.fr",
+    "Installation, entretien et dépannage en chauffage, climatisation et plomberie à Cannes, Antibes et Nice, pour particuliers et professionnels.",
+  url: "https://novachauffage.fr/",
   locale: "fr_FR",
   phone: {
     display: "07 68 66 34 33",
@@ -49,49 +50,26 @@ export const siteConfig = {
       address: "[<adresse du médiateur>]",
       website: "[<site internet du médiateur>]",
     },
-    maintenanceProvider: "[<prestataire de maintenance du site, le cas échéant>]",
+    maintenanceProvider:
+      "[<prestataire de maintenance du site, le cas échéant>]",
     // Fournisseur de la boîte e-mail de l'entreprise (adresse `email` ci-dessus).
     emailProvider: "Google (Gmail)",
-    emailTransfer: "[<transferts hors Union européenne liés à la messagerie et garanties appliquées>]",
+    emailTransfer:
+      "[<transferts hors Union européenne liés à la messagerie et garanties appliquées>]",
     leadRetention: "[<durée de conservation des demandes>]",
     backupRetention: "[<durée de conservation des sauvegardes>]",
-    serverLogs: "[<journaux du serveur : données enregistrées et durée de conservation>]",
+    serverLogs:
+      "[<journaux du serveur : données enregistrées et durée de conservation>]",
     updatedAt: "[<date de mise à jour>]",
   },
   // Lien stable vers la fiche Google (vérifié en le rouvrant) : utilisé pour "voir tous les avis".
   googleReviewsUrl:
     "https://www.google.com/maps/place/Nova+chauffage+et+climatisation/@30.6959409,-49.8171262,13765254m/data=!3m2!1e3!4b1!4m6!3m5!1s0x6f398ce3a1c4d267:0xa12cf8cea1bf18c3!8m2!3d30.6959409!4d-49.8171262!16s%2Fg%2F11lyz0y0pc",
   areas: ["Cannes", "Antibes", "Nice"],
+  // Les textes de chaque métier sont dans content/home.ts (serviceOffers).
   services: [
-    {
-      slug: "chauffage",
-      title: "Chauffage",
-      summary: "Chaudière en panne, radiateur froid, entretien annuel.",
-      points: [
-        "Chaudière qui ne démarre plus ou qui chauffe mal",
-        "Radiateurs froids, pression qui chute, bruits anormaux",
-        "Entretien annuel (obligatoire pour certaines chaudières)",
-      ],
-    },
-    {
-      slug: "climatisation",
-      title: "Climatisation",
-      summary: "Installation, panne, entretien, pompe à chaleur.",
-      points: [
-        "Climatisation qui ne refroidit plus ou qui fuit",
-        "Installation ou remplacement d'une climatisation réversible",
-        "Entretien avant la saison chaude",
-      ],
-    },
-    {
-      slug: "plomberie",
-      title: "Plomberie",
-      summary: "Fuite, canalisation bouchée, chauffe-eau en panne.",
-      points: [
-        "Fuite d'eau, dégât des eaux, canalisation bouchée",
-        "Chauffe-eau en panne ou qui fuit",
-        "Recherche de fuite avant qu'elle n'aggrave les dégâts",
-      ],
-    },
+    { slug: "chauffage", title: "Chauffage" },
+    { slug: "climatisation", title: "Climatisation" },
+    { slug: "plomberie", title: "Plomberie" },
   ],
 } as const;

@@ -1,54 +1,62 @@
 import { siteConfig } from "@/config/site";
+import { prestationKinds, serviceOffers, servicesSection } from "@/content/home";
 import { IconDroplet, IconFlame, IconSnowflake } from "@/components/ui/icons";
 
-// Une icône et un dégradé par métier (toujours composés à partir des tokens, jamais une couleur en dur).
-const serviceStyles = [
-  { Icon: IconFlame, background: "linear-gradient(105deg, var(--color-accent) 0%, var(--color-accent) 72%, var(--color-primary) 100%)" },
-  { Icon: IconSnowflake, background: "linear-gradient(105deg, var(--color-primary) 0%, var(--color-primary) 72%, var(--color-accent) 100%)" },
-  { Icon: IconDroplet, background: "linear-gradient(105deg, var(--color-text) 0%, var(--color-text) 72%, var(--color-primary) 100%)" },
+// Une icône et un dégradé (tokens.css) par métier, dans l'ordre de siteConfig.services.
+const styles = [
+  { Icon: IconFlame, background: "var(--gradient-heating)" },
+  { Icon: IconSnowflake, background: "var(--gradient-cooling)" },
+  { Icon: IconDroplet, background: "var(--gradient-plumbing)" },
 ] as const;
 
 export function ServicesSection() {
   return (
-    <section id="services" aria-labelledby="services-title" className="scroll-mt-28 py-14 sm:py-16">
+    <section id="services" aria-labelledby="services-title" className="scroll-mt-28 py-12 sm:py-16">
       <div className="mx-auto max-w-6xl px-4">
-        <h2 id="services-title" className="text-2xl font-extrabold sm:text-3xl">
-          Trois métiers, un seul numéro.
+        <h2 id="services-title" className="section-title text-2xl font-extrabold sm:text-3xl">
+          {servicesSection.title}
         </h2>
-        <p className="mt-3 max-w-2xl text-base text-(--color-text-muted)">
-          Trois métiers, une même règle : on diagnostique avant d&apos;annoncer un prix, et le prix annoncé
-          est celui de la facture.
-        </p>
-        <div className="mt-8 flex flex-col gap-5">
+        <p className="mt-4 max-w-2xl text-base text-(--color-text-muted)">{servicesSection.intro}</p>
+        <ul className="mt-8 flex flex-col gap-6">
           {siteConfig.services.map((service, index) => {
-            const { Icon, background } = serviceStyles[index];
+            const { Icon, background } = styles[index];
             return (
-              <article
+              <li
                 key={service.slug}
                 style={{ backgroundImage: background }}
-                className="flex flex-col items-start gap-6 rounded-3xl p-8 text-(--color-primary-contrast) sm:flex-row sm:items-center"
+                className="card-lift min-w-0 rounded-3xl p-5 text-(--color-primary-contrast) sm:p-8"
               >
-                <span className="inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-(--color-surface)">
-                  <Icon className="h-8 w-8 text-(--color-text)" />
-                </span>
-                <div className="flex-1">
-                  <h3 className="text-2xl font-bold">{service.title}</h3>
-                  <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-(--color-primary-contrast)/90">
-                    {service.points.map((point) => (
-                      <li key={point}>{point}</li>
-                    ))}
-                  </ul>
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div className="flex items-center gap-4">
+                    <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-(--color-surface)">
+                      <Icon className="h-7 w-7 text-(--color-text)" />
+                    </span>
+                    <h3 className="text-2xl font-extrabold">{service.title}</h3>
+                  </div>
+                  <a
+                    href="#contact"
+                    className="inline-flex min-h-11 items-center justify-center rounded-full bg-(--color-surface) px-6 py-3 font-semibold text-(--color-text) focus-visible:outline-(--color-primary-contrast)"
+                  >
+                    Devis {service.title.toLowerCase()}
+                  </a>
                 </div>
-                <a
-                  href="#contact"
-                  className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-(--color-surface) px-6 py-3 font-semibold text-(--color-text)"
-                >
-                  Devis {service.title.toLowerCase()}
-                </a>
-              </article>
+                <dl className="mt-6 grid gap-4 md:grid-cols-3">
+                  {prestationKinds.map((kind) => (
+                    <div
+                      key={kind.key}
+                      className="min-w-0 rounded-(--radius-lg) bg-(--color-surface) p-4 text-(--color-text)"
+                    >
+                      <dt className="font-bold text-(--color-primary)">{kind.label}</dt>
+                      <dd className="mt-1 break-words text-(--color-text-muted)">
+                        {serviceOffers[service.slug][kind.key]}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
     </section>
   );

@@ -18,7 +18,8 @@ body {
 }
 
 /*
- * Les trois rôles de police (déclarés dans styles/fonts/index.ts). `serif` = aucune police configurée pour ce rôle.
+ * Les trois rôles de police (déclarés dans styles/fonts/index.ts). Titres et administration reprennent la police
+ * du texte s'ils n'en ont pas ; `serif` = aucune police configurée.
  * `.admin-area` est posée une seule fois, dans app/admin/layout.tsx.
  */
 h1,
@@ -27,12 +28,41 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-heading, serif);
+  font-family: var(--font-heading, var(--font-body, serif));
 }
 
 .admin-area,
 .admin-area :is(h1, h2, h3, h4, h5, h6) {
-  font-family: var(--font-admin, serif);
+  font-family: var(--font-admin, var(--font-body, serif));
+}
+
+/* Trait d'accent sous les titres de section. */
+.section-title::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 0.25rem;
+  margin-top: 0.75rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+
+.section-title.text-center::after {
+  margin-inline: auto;
+}
+
+/* Soulèvement au survol : seulement avec une souris et si le visiteur n'a pas réduit les animations. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card-lift {
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+  }
 }
 
 :focus-visible {

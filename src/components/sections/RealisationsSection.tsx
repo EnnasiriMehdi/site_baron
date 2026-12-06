@@ -17,13 +17,13 @@ export function RealisationsSection({ realisations, totalCount }: RealisationsSe
   if (realisations.length === 0) return null;
 
   return (
-    <section id="realisations" aria-labelledby="realisations-title" className="scroll-mt-28 py-14 sm:py-16">
+    <section id="realisations" aria-labelledby="realisations-title" className="scroll-mt-28 py-12 sm:py-16">
       <div className="mx-auto max-w-6xl px-4">
-        <h2 id="realisations-title" className="text-2xl font-extrabold sm:text-3xl">
+        <h2 id="realisations-title" className="section-title text-2xl font-extrabold sm:text-3xl">
           Nos dernières réalisations
         </h2>
         <div className="mt-8">
-          <RealisationsGrid realisations={realisations} />
+          <RealisationsGrid realisations={realisations} carousel />
         </div>
         {totalCount > DEDICATED_PAGE_THRESHOLD && (
           <p className="mt-6">
