@@ -1,6 +1,7 @@
 import { siteConfig } from "@/config/site";
 import { zonesSection } from "@/content/home";
 import { IconMapPin } from "@/components/ui/icons";
+import { ZoneMap } from "@/components/sections/ZoneMap";
 
 export function ZonesSection() {
   return (
@@ -29,6 +30,7 @@ export function ZonesSection() {
             </li>
           ))}
         </ul>
+        <ZoneMap />
       </div>
     </section>
   );

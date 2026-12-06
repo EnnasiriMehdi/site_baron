@@ -9,10 +9,11 @@ export const siteConfig = {
   // ([<…>] ou TODO(contenu)) sont listées et expliquées dans TODO-CONTENU.md, à la racine du projet.
   legalName: "[<raison sociale, ou nom et prénom suivis de « EI »>]",
   siret: "[<numéro SIRET>]",
-  tagline: "Chauffage, climatisation et plomberie — pour particuliers et professionnels.",
+  tagline:
+    "Chauffage, climatisation et plomberie — pour particuliers et professionnels.",
   description:
     "Installation, entretien et dépannage en chauffage, climatisation et plomberie à Cannes, Antibes et Nice, pour particuliers et professionnels.",
-  url: "https://TODO(contenu)-domaine.fr",
+  url: "https://novachauffage.fr/",
   locale: "fr_FR",
   phone: {
     display: "07 68 66 34 33",
@@ -49,13 +50,16 @@ export const siteConfig = {
       address: "[<adresse du médiateur>]",
       website: "[<site internet du médiateur>]",
     },
-    maintenanceProvider: "[<prestataire de maintenance du site, le cas échéant>]",
+    maintenanceProvider:
+      "[<prestataire de maintenance du site, le cas échéant>]",
     // Fournisseur de la boîte e-mail de l'entreprise (adresse `email` ci-dessus).
     emailProvider: "Google (Gmail)",
-    emailTransfer: "[<transferts hors Union européenne liés à la messagerie et garanties appliquées>]",
+    emailTransfer:
+      "[<transferts hors Union européenne liés à la messagerie et garanties appliquées>]",
     leadRetention: "[<durée de conservation des demandes>]",
     backupRetention: "[<durée de conservation des sauvegardes>]",
-    serverLogs: "[<journaux du serveur : données enregistrées et durée de conservation>]",
+    serverLogs:
+      "[<journaux du serveur : données enregistrées et durée de conservation>]",
     updatedAt: "[<date de mise à jour>]",
   },
   // Lien stable vers la fiche Google (vérifié en le rouvrant) : utilisé pour "voir tous les avis".
