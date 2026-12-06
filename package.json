@@ -11,7 +11,8 @@
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx --env-file=.env --conditions=react-server src/lib/db/migrate.ts",
-    "admin:create": "tsx --env-file=.env --conditions=react-server scripts/create-admin.ts"
+    "admin:create": "tsx --env-file=.env --conditions=react-server scripts/create-admin.ts",
+    "admin:seed": "tsx --env-file=.env --conditions=react-server scripts/seed-admin.ts"
   },
   "dependencies": {
     "@mdxeditor/editor": "^4.3.2",

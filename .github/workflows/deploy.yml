@@ -1,0 +1,96 @@
+# Déploiement en production à chaque fusion sur main (une PR validée = un push sur main).
+# Aucun secret n'est écrit ici : tout vient de l'environnement GitHub « production » (Settings > Environments).
+name: Déploiement
+
+on:
+  push:
+    branches: [main]
+  # Relance manuelle (onglet Actions) sans nouveau commit, par exemple après avoir corrigé un secret.
+  workflow_dispatch:
+
+# Deux déploiements en parallèle écriraient en même temps dans le dossier et la base du serveur.
+# On met le second en file d'attente plutôt que d'annuler le premier à mi-chemin.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+# Principe du moindre privilège : le workflow ne fait que lire le dépôt.
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Vérifications
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      # `npm ci` installe exactement le package-lock.json : même résultat qu'en local, sans surprise de version.
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+
+  deploy:
+    name: Mise en ligne
+    needs: check # Jamais de déploiement si une vérification échoue.
+    runs-on: ubuntu-latest
+    environment: production # Les secrets ci-dessous sont ceux de cet environnement.
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Préparer SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          # Dossier privé : ssh refuse une clé lisible par d'autres utilisateurs.
+          install -d -m 700 ~/.ssh
+          # Les secrets sont masqués dans les journaux GitHub ; on les écrit dans des fichiers 600.
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          # Empreinte du serveur fournie à l'avance : on refuse de parler à un serveur usurpé.
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Envoyer les sources
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          # StrictHostKeyChecking=yes : toute empreinte inconnue ou changée fait échouer la connexion.
+          # --delete supprime les fichiers retirés du dépôt ; les --exclude protègent aussi du --delete :
+          # la base (data/), les photos (public/uploads/) et le .env du serveur ne sont jamais effacés.
+          rsync -az --delete \
+            --exclude '.git/' --exclude '.github/' --exclude 'node_modules/' --exclude '.next/' \
+            --exclude 'data/' --exclude 'public/uploads/' --exclude '.env*' --exclude 'claude_perso/' \
+            -e "ssh -p ${SSH_PORT} -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
+            ./ "${SSH_USER}@${SSH_HOST}:/srv/nova/app/"
+
+      - name: Construire et redémarrer sur le serveur
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          ENV_FILE_BASE64: ${{ secrets.ENV_FILE_BASE64 }}
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+        run: |
+          # Tout passe par l'entrée standard : une commande ou un argument apparaîtrait dans les journaux
+          # et dans la liste des processus du serveur.
+          {
+            # Le .env est stocké encodé en base64 : une seule ligne sans caractère spécial, donc aucun risque
+            # d'altération (guillemets, $, fins de ligne) ni de masquage partiel dans les journaux. Décodé ici,
+            # puis envoyé tel quel au serveur. Ce n'est pas un chiffrement : la protection reste celle du secret.
+            printf '%s' "$ENV_FILE_BASE64" | base64 -d
+            # Compte admin initial : envoyé seulement si les deux secrets existent. Une fois supprimés de
+            # GitHub, cette partie disparaît et le script distant l'ignore.
+            if [ -n "$ADMIN_EMAIL" ] && [ -n "$ADMIN_PASSWORD" ]; then
+              printf '\n---ADMIN---\n'
+              jq -nc --arg email "$ADMIN_EMAIL" --arg password "$ADMIN_PASSWORD" '{email: $email, password: $password}'
+            fi
+          } | ssh -p "$SSH_PORT" -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes \
+              "${SSH_USER}@${SSH_HOST}" 'bash /srv/nova/app/scripts/deploy-remote.sh'
