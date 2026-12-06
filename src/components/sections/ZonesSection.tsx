@@ -1,7 +1,7 @@
+import { ZoneMap } from "@/components/sections/ZoneMap";
+import { IconMapPin } from "@/components/ui/icons";
 import { siteConfig } from "@/config/site";
 import { zonesSection } from "@/content/home";
-import { IconMapPin } from "@/components/ui/icons";
-import { ZoneMap } from "@/components/sections/ZoneMap";
 
 export function ZonesSection() {
   return (
@@ -22,14 +22,14 @@ export function ZonesSection() {
             </li>
           ))}
         </ul>
-        <h3 className="mt-8 font-bold">{zonesSection.townsTitle}</h3>
+        {/* TODO <h3 className="mt-8 font-bold">{zonesSection.townsTitle}</h3>
         <ul className="mt-3 flex flex-wrap gap-2">
           {zonesSection.towns.map((town) => (
             <li key={town} className="max-w-full rounded-full bg-(--color-surface) px-4 py-2 text-sm break-words">
               {town}
             </li>
           ))}
-        </ul>
+        </ul> */}
         <ZoneMap />
       </div>
     </section>

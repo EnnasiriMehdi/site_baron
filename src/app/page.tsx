@@ -1,26 +1,24 @@
 import type { Metadata } from "next";
 
-import { siteConfig } from "@/config/site";
-import { faq } from "@/content/faq";
-import { brands, certifications } from "@/content/home";
-import { isPlaceholder } from "@/lib/content-guard";
-import { serializeJsonLd } from "@/lib/json-ld";
-import { ContactForm, drizzleContactOptionsRepository } from "@/features/contact";
-import { drizzleRealisationRepository } from "@/features/realisations";
+import { BrandsSection } from "@/components/sections/BrandsSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 import { HeroPrivacyNotice, HeroSection } from "@/components/sections/HeroSection";
 import { HowItWorksSection } from "@/components/sections/HowItWorksSection";
 import { KeyFigures } from "@/components/sections/KeyFigures";
-import { LogoStripSection } from "@/components/sections/LogoStripSection";
 import { MobileCallBar } from "@/components/sections/MobileCallBar";
 import { RealisationsSection } from "@/components/sections/RealisationsSection";
 import { ReviewsSection } from "@/components/sections/ReviewsSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { SiteHeader } from "@/components/sections/SiteHeader";
-import { WhyUsSection } from "@/components/sections/WhyUsSection";
 import { ZonesSection } from "@/components/sections/ZonesSection";
+import { siteConfig } from "@/config/site";
+import { faq } from "@/content/faq";
+import { ContactForm, drizzleContactOptionsRepository } from "@/features/contact";
+import { drizzleRealisationRepository } from "@/features/realisations";
+import { isPlaceholder } from "@/lib/content-guard";
+import { serializeJsonLd } from "@/lib/json-ld";
 
 const MAX_HOMEPAGE_REALISATIONS = 6;
 
@@ -56,14 +54,14 @@ function LocalBusinessJsonLd() {
     ...(isPlaceholder(siteConfig.siret) ? {} : { taxID: siteConfig.siret }),
     ...(addressReady
       ? {
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: siteConfig.address.street,
-            postalCode: siteConfig.address.postalCode,
-            addressLocality: siteConfig.address.city,
-            addressCountry: siteConfig.address.country,
-          },
-        }
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: siteConfig.address.street,
+          postalCode: siteConfig.address.postalCode,
+          addressLocality: siteConfig.address.city,
+          addressCountry: siteConfig.address.country,
+        },
+      }
       : {}),
   };
 
@@ -104,12 +102,12 @@ export default async function HomePage() {
       <main id="contenu" className="flex-1">
         <HeroSection aside={<ContactForm options={contactOptions} notice={<HeroPrivacyNotice />} />} />
         <KeyFigures />
-        <LogoStripSection id="certifications" {...certifications} />
+        {/* TODO LATER<LogoStripSection id="certifications" {...certifications} /> */}
         <ServicesSection />
         <RealisationsSection realisations={realisations} totalCount={realisationsCount} />
         <ReviewsSection />
-        <WhyUsSection />
-        <LogoStripSection id="marques" {...brands} />
+        {/* TODO  <WhyUsSection /> */}
+        <BrandsSection />
         <HowItWorksSection />
         <ZonesSection />
         <FaqSection />
