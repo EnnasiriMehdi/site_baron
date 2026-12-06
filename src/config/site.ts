@@ -7,10 +7,10 @@ export const siteConfig = {
   // Raison sociale (peut différer du nom commercial ci-dessus) et numéro SIRET : exigés en mentions
   // légales et utiles aux données structurées (CLAUDE.md, 7bis.2 et 5.2). Toutes les valeurs manquantes
   // ([<…>] ou TODO(contenu)) sont listées et expliquées dans TODO-CONTENU.md, à la racine du projet.
-  legalName: "[<raison sociale, ou nom et prénom suivis de « EI »>]",
-  siret: "[<numéro SIRET>]",
+  legalName: "Nova Chauffage et climatisation",
+  siret: "9833899820015",
   tagline:
-    "Chauffage, climatisation et plomberie — pour particuliers et professionnels.",
+    "Chauffage, climatisation et plomberie pour particuliers et professionnels.",
   description:
     "Installation, entretien et dépannage en chauffage, climatisation et plomberie à Cannes, Antibes et Nice, pour particuliers et professionnels.",
   url: "https://novachauffage.fr/",
@@ -25,30 +25,31 @@ export const siteConfig = {
   contactName: "Baron Behnam",
   // Adresse postale : la ville vient de la fiche Google (confirmée), le reste est à fournir.
   address: {
-    street: "[<numéro et nom de rue>]",
-    postalCode: "[<code postal>]",
+    street: "133 IMPASSE DES BAS ADRECHS",
+    postalCode: "83440",
     city: "Montauroux",
     country: "FR",
   },
   // Informations des pages légales (content/legal.ts). Les [<…>] sont à fournir par le client.
   legal: {
-    form: "[<forme juridique : EI, SARL, SAS…>]",
-    capital: "[<capital social, si société>]",
-    rne: "[<numéro d'immatriculation au RNE>]",
-    rcs: "[<numéro RCS et ville du greffe, le cas échéant>]",
-    vatNumber: "[<numéro de TVA intracommunautaire, le cas échéant>]",
-    publicationDirector: "[<nom du directeur de la publication>]",
-    insurance: "[<assureur, adresse, numéro de contrat et zone couverte>]",
+    form: "EURL",
+    capital: "2000€",
+    rne: "983389982",
+    rcs: "983389982 R.C.S. Draguignan",
+    vatNumber: "FR27983389982",
+    publicationDirector: "Baron Benham",
+    insurance:
+      "QBE France, Tour CBX, 1 Passerelle des Reflets, 92400 Courbevoie. Contrat : 008527519183, ",
     host: {
-      name: "[<nom de l'hébergeur>]",
-      address: "[<adresse de l'hébergeur>]",
-      phone: "[<téléphone de l'hébergeur>]",
-      country: "[<pays d'hébergement>]",
+      name: "HOSTINGER INTERNATIONAL LTD",
+      address: "61 Lordou Vironos Street, 6023 Larnaca, Chypre",
+      mail: "legal@hostinger.com",
+      country: "Allemagne",
     },
     mediator: {
-      name: "[<nom du médiateur de la consommation>]",
-      address: "[<adresse du médiateur>]",
-      website: "[<site internet du médiateur>]",
+      name: "CM2C",
+      address: "49 Rue de Ponthieu, 75008 Paris",
+      website: "https://www.cm2c.net/",
     },
     maintenanceProvider:
       "[<prestataire de maintenance du site, le cas échéant>]",
@@ -56,11 +57,11 @@ export const siteConfig = {
     emailProvider: "Google (Gmail)",
     emailTransfer:
       "[<transferts hors Union européenne liés à la messagerie et garanties appliquées>]",
-    leadRetention: "[<durée de conservation des demandes>]",
-    backupRetention: "[<durée de conservation des sauvegardes>]",
+    leadRetention: "3ans",
+    backupRetention: "3 ans",
     serverLogs:
       "[<journaux du serveur : données enregistrées et durée de conservation>]",
-    updatedAt: "[<date de mise à jour>]",
+    updatedAt: "06 déc. 2026 ",
   },
   // Lien stable vers la fiche Google (vérifié en le rouvrant) : utilisé pour "voir tous les avis".
   googleReviewsUrl:

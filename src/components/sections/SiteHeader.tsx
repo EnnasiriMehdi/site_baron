@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { siteConfig } from "@/config/site";
 import { IconPhone } from "@/components/ui/icons";
+import { siteConfig } from "@/config/site";
 
 // "/#ancre" plutôt que "#ancre" : reste utilisable depuis une autre page (ex. /blog), tout en
 // gardant le défilement doux sans rechargement une fois déjà sur l'accueil (même document).
@@ -24,7 +24,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-(--color-border) bg-(--color-surface)">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
         <Link href="/#top" className="flex items-center gap-2 font-semibold text-(--color-primary)">
-          <Image src="/logo.png" alt="" width={44} height={44} className="h-11 w-11 shrink-0" />
+          <Image src="/logo.png" alt="" width={50} height={50} className="h-11 w-11 shrink-0" />
           <span>
             {siteConfig.name}
             <span className="hidden text-xs font-normal text-(--color-text-muted) sm:block">

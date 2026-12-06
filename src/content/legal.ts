@@ -46,10 +46,17 @@ export const legalNotice: LegalDocument = {
         `TVA intracommunautaire : ${legal.vatNumber}`,
       ],
     },
-    { title: "Directeur de la publication", paragraphs: [legal.publicationDirector] },
+    {
+      title: "Directeur de la publication",
+      paragraphs: [legal.publicationDirector],
+    },
     {
       title: "Hébergeur",
-      items: [`Nom : ${legal.host.name}`, `Adresse : ${legal.host.address}`, `Téléphone : ${legal.host.phone}`],
+      items: [
+        `Nom : ${legal.host.name}`,
+        `Adresse : ${legal.host.address}`,
+        `Contact : ${legal.host.mail}`,
+      ],
     },
     { title: "Assurance professionnelle", paragraphs: [legal.insurance] },
     {
@@ -65,8 +72,13 @@ export const legalNotice: LegalDocument = {
     },
     {
       title: "Données personnelles",
-      paragraphs: ["L'utilisation de vos données est décrite dans la politique de confidentialité."],
-      link: { href: "/politique-de-confidentialite", label: "Lire la politique de confidentialité" },
+      paragraphs: [
+        "L'utilisation de vos données est décrite dans la politique de confidentialité.",
+      ],
+      link: {
+        href: "/politique-de-confidentialite",
+        label: "Lire la politique de confidentialité",
+      },
     },
   ],
 };
@@ -77,7 +89,10 @@ export const privacyPolicy: LegalDocument = {
   sections: [
     {
       title: "Responsable du traitement",
-      paragraphs: [`${legalName} (${name}), ${postalAddress}.`, `Contact : ${email} ou ${phone.display}.`],
+      paragraphs: [
+        `${legalName} (${name}), ${postalAddress}.`,
+        `Contact : ${email} ou ${phone.display}.`,
+      ],
     },
     {
       title: "Données collectées par le formulaire de contact",
@@ -96,7 +111,7 @@ export const privacyPolicy: LegalDocument = {
       title: "Données techniques",
       paragraphs: [
         "Pour bloquer les envois abusifs, votre adresse IP est utilisée au moment de l'envoi. Elle reste dans la mémoire du serveur, n'est pas enregistrée dans la base de données et disparaît au plus tard au redémarrage de l'application.",
-        legal.serverLogs,
+        // legal.serverLogs,
       ],
     },
     {
@@ -109,11 +124,14 @@ export const privacyPolicy: LegalDocument = {
     },
     {
       title: "Destinataires",
-      paragraphs: [`Les données du site sont hébergées en ${legal.host.country}.`, legal.emailTransfer],
+      paragraphs: [
+        `Les données du site sont hébergées en ${legal.host.country}.`,
+        // legal.emailTransfer,
+      ],
       items: [
         `Les personnes habilitées de ${legalName}`,
         `L'hébergeur du site : ${legal.host.name}`,
-        legal.maintenanceProvider,
+        // legal.maintenanceProvider,
         `Le fournisseur de la messagerie de l'entreprise, ${legal.emailProvider}, pour les messages envoyés directement à ${email}`,
       ],
     },
@@ -122,7 +140,10 @@ export const privacyPolicy: LegalDocument = {
       paragraphs: [
         "Les documents liés à une prestation facturée sont conservés pendant la durée imposée par la loi.",
       ],
-      items: [`Demandes et pièces jointes : ${legal.leadRetention}`, `Sauvegardes : ${legal.backupRetention}`],
+      items: [
+        `Demandes et pièces jointes : ${legal.leadRetention}`,
+        `Sauvegardes : ${legal.backupRetention}`,
+      ],
     },
     {
       title: "Vos droits",
@@ -137,7 +158,7 @@ export const privacyPolicy: LegalDocument = {
       title: "Cookies",
       paragraphs: [
         "Ce site ne dépose aucun cookie sur l'appareil des visiteurs et n'utilise ni mesure d'audience ni publicité.",
-        "Seul l'espace d'administration, réservé à l'entreprise, utilise des cookies de connexion strictement nécessaires.",
+        // "Seul l'espace d'administration, réservé à l'entreprise, utilise des cookies de connexion strictement nécessaires.",
       ],
     },
   ],
@@ -147,4 +168,4 @@ export const privacyPolicy: LegalDocument = {
 export const contactPrivacyShortNotice = `${name} utilise ces informations pour répondre à votre demande.`;
 
 // Affichée sous le formulaire de contact (information au moment de la collecte, article 13 du RGPD).
-export const contactPrivacyNotice = `Tous les champs sont obligatoires, sauf l'équipement concerné et les pièces jointes. ${legalName} utilise ces informations pour répondre à votre demande et les conserve pendant ${legal.leadRetention}. Pour y accéder, les corriger ou les supprimer : ${email}.`;
+export const contactPrivacyNotice = `Tous les champs sont obligatoires, sauf l'équipement concerné et les pièces jointes. ${legalName} utilise ces informations pour répondre à votre demande. Pour y accéder, les corriger ou les supprimer : ${email}.`;

@@ -6,22 +6,24 @@ import { siteConfig } from "@/config/site";
  * avant la mise en ligne (liste : TODO-CONTENU.md).
  */
 
-export const areaList = new Intl.ListFormat("fr", { type: "conjunction" }).format(siteConfig.areas);
+export const areaList = new Intl.ListFormat("fr", {
+  type: "conjunction",
+}).format(siteConfig.areas);
 
 export const hero = {
   badge: "Particuliers & professionnels",
   title: "Chauffage, climatisation et plomberie",
   titleAccent: "Installation, entretien et dépannage.",
-  intro: `Nous intervenons à ${areaList} et dans les communes alentours. [<Une phrase qui présente l'entreprise>]`,
+  intro: `Nous intervenons à ${areaList} et dans les communes alentours. `,
   quoteLabel: "Demander un devis",
-  quoteNote: "[<Devis gratuit et sans engagement>]",
+  quoteNote: "Devis gratuit et sans engagement",
 } as const;
 
 // Chiffres clés à cheval sur l'en-tête.
 export const keyFigures = [
-  { value: "[<10>]", label: "ans d'expérience" },
-  { value: "[<350>]", label: "interventions par an" },
-  { value: "[<200>]", label: "clients accompagnés" },
+  { value: "10", label: "ans d'expérience" },
+  { value: "+ 1000", label: "interventions par an" },
+  { value: "+ 150", label: "clients accompagnés" },
 ] as const;
 
 // Chaque entrée est un cadre neutre : le logo réel le remplacera (jamais un logo non détenu).
@@ -35,20 +37,57 @@ export const certifications = {
   ],
 } as const;
 
+// Liste fournie par le client (claude_perso/installed_brand.png). Noms en texte : aucun logo de marque n'est
+// utilisé sans autorisation du fabricant (marques déposées).
 export const brands = {
   title: "Marques installées et dépannées",
-  items: ["[<Marque 1>]", "[<Marque 2>]", "[<Marque 3>]", "[<Marque 4>]", "[<Marque 5>]", "[<Marque 6>]"],
+  groups: [
+    {
+      title: "Climatisation et pompes à chaleur",
+      items: [
+        "Daikin",
+        "Mitsubishi Electric",
+        "Fujitsu Atlantic",
+        "Panasonic",
+        "Toshiba",
+        "Samsung",
+        "Hitachi",
+        "Heiwa",
+        "Giatsu",
+      ],
+    },
+    {
+      title: "Chauffage",
+      items: [
+        "Viessmann",
+        "Frisquet",
+        "Vaillant",
+        "Chappée",
+        "De Dietrich",
+        "Chaffoteaux",
+        "Saunier Duval",
+        "elm.leblanc",
+        "Bosch",
+      ],
+    },
+  ],
+  note: "Installation, entretien et dépannage multimarque.",
 } as const;
 
 export const maintenanceSection = {
   title: "Contrat d'entretien",
-  intro: "[<Un entretien planifié chaque année, pour prévenir les pannes et rester en règle>]",
+  intro:
+    "[<Un entretien planifié chaque année, pour prévenir les pannes et rester en règle>]",
   ctaLabel: "Demander ce contrat",
   plans: [
     {
       name: "[<Formule Essentielle>]",
       featured: false,
-      features: ["[<Visite annuelle planifiée>]", "[<Attestation d'entretien remise>]", "[<Rappel à la bonne période>]"],
+      features: [
+        "[<Visite annuelle planifiée>]",
+        "[<Attestation d'entretien remise>]",
+        "[<Rappel à la bonne période>]",
+      ],
     },
     {
       name: "[<Formule Sérénité>]",
@@ -64,7 +103,8 @@ export const maintenanceSection = {
 
 export const servicesSection = {
   title: "Nos prestations",
-  intro: "Chauffage, climatisation, plomberie : nous installons, entretenons et dépannons vos équipements.",
+  intro:
+    "Chauffage, climatisation, plomberie : nous installons, entretenons et dépannons vos équipements.",
 } as const;
 
 // L'ordre d'affichage des prestations est celui de cette liste.
@@ -79,19 +119,28 @@ type ServiceOffer = Record<(typeof prestationKinds)[number]["key"], string>;
 
 export const serviceOffers: Record<ServiceSlug, ServiceOffer> = {
   chauffage: {
-    installation: "Pose et remplacement de chaudière. [<Radiateurs et pompe à chaleur air/eau>]",
-    maintenance: "Entretien annuel de chaudière, obligatoire pour certains modèles. [<Contrat d'entretien>]",
-    repair: "Chaudière qui ne démarre plus ou chauffe mal, radiateurs froids, pression qui chute.",
+    installation:
+      "Chaudières gaz, pompes à chaleur air/eau, radiateurs, planchers chauffants, régulation et réseaux de chauffage.",
+    maintenance:
+      "Entretien de chaudières et pompes à chaleur, désembouage, traitement des circuits de chauffage et contrats de maintenance.",
+    repair:
+      "Diagnostic de panne, fuite de chauffage, perte de pression, remplacement de circulateur, vase d'expansion et autres composants.",
   },
   climatisation: {
-    installation: "Pose et remplacement de climatisation réversible. [<Systèmes mono-split et multi-split>]",
-    maintenance: "Entretien avant la saison chaude. [<Nettoyage des filtres et contrôle d'étanchéité>]",
-    repair: "Climatisation qui ne refroidit plus ou qui fuit.",
+    installation:
+      "Climatisation réversible, mono-split, multi-split, gainable, consoles, VRV/DRV et régulation multizone.",
+    maintenance:
+      "Nettoyage et désinfection, contrôle des performances, évacuation des condensats, contrôle d'étanchéité et contrats de maintenance.",
+    repair:
+      "Diagnostic électrique et frigorifique, recherche et réparation de fuite, remplacement de composants et remise en service.",
   },
   plomberie: {
-    installation: "Rénovation de salle de bain, pose de chauffe-eau. [<Adoucisseur d'eau>]",
-    maintenance: "[<Détartrage et contrôle de chauffe-eau>]",
-    repair: "Fuite d'eau, recherche de fuite, canalisation bouchée, chauffe-eau en panne.",
+    installation:
+      "Salles de bains, sanitaires, chauffe-eau, réseaux de plomberie et traitement de l'eau.",
+    maintenance:
+      "Entretien des systèmes de traitement d'eau, remplacement de filtres et cartouches, détartrage et maintenance des équipements sanitaires.",
+    repair:
+      "Recherche de fuite, réparation de WC et robinetterie, débouchage, fuite de canalisation, problème de pression et panne de chauffe-eau.",
   },
 };
 
@@ -120,7 +169,8 @@ export const situations = [
   },
   {
     title: "Autant prévenir",
-    description: "Un entretien régulier coûte toujours moins cher qu'une panne un dimanche soir.",
+    description:
+      "Un entretien régulier coûte toujours moins cher qu'une panne un dimanche soir.",
     anchor: "#contact",
     ctaLabel: "Demander un rendez-vous",
   },
@@ -137,11 +187,12 @@ export const steps = [
   },
   {
     title: "Nous évaluons le besoin",
-    description: "[<Échange par téléphone, puis visite sur place si nécessaire>]",
+    description: "Échange par téléphone, puis visite sur place si nécessaire",
   },
   {
     title: "Nous intervenons",
-    description: "[<Intervention à la date convenue, avec contrôle du fonctionnement avant de partir>]",
+    description:
+      "Intervention à la date convenue, avec contrôle du fonctionnement avant de partir",
   },
 ] as const;
 
@@ -188,16 +239,18 @@ export const companyFacts = [
     description: `${siteConfig.contactName}. [<Fonction et parcours>]`,
   },
   {
-    title: "[<10 ans d'expérience>]",
-    description: "[<Dans le chauffage et la climatisation depuis 2015>]",
+    title: "10 ans d'expérience",
+    description: "Dans le chauffage et la climatisation depuis 2015",
   },
   {
     title: "[<Qualifications>]",
-    description: "[<RGE QualiPAC et attestation de capacité pour les fluides frigorigènes>]",
+    description:
+      "[<RGE QualiPAC et attestation de capacité pour les fluides frigorigènes>]",
   },
   {
     title: "[<Assurances>]",
-    description: "[<Responsabilité civile professionnelle et garantie décennale>]",
+    description:
+      "[<Responsabilité civile professionnelle et garantie décennale>]",
   },
 ] as const;
 
@@ -220,5 +273,6 @@ export const zonesSection = {
 export const contactSection = {
   title: "Un projet, un entretien ou une panne ?",
   formTitle: "Nous écrire",
-  formIntro: "Décrivez votre besoin, on vous recontacte. Pour une urgence, l'appel reste plus rapide.",
+  formIntro:
+    "Décrivez votre besoin, on vous recontacte. Pour une urgence, l'appel reste plus rapide.",
 } as const;
